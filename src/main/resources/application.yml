@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: trading-demo
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/devdb
+    username: dev
+    password: dev
+  jpa:
+    hibernate:
+      ddl-auto: update   # Für Demo ok, in Prod eher 'validate'
+    properties:
+      hibernate.format_sql: true
+      hibernate.jdbc.time_zone: UTC
+    show-sql: true
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: trading-demo-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  trades-topic: trades

@@ -1,0 +1,20 @@
+meta {
+  name: Get Trade By Isin
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/api/trades?isin=DE0001234567
+  body: none
+  auth: inherit
+}
+
+params:query {
+  isin: DE0001234567
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

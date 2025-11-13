@@ -1,0 +1,28 @@
+meta {
+  name: Create Trade
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/api/trades
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+   "isin": "DE0001234512",
+   "quantity": 151.5,
+   "price": 10.45
+  }
+}
+
+assert {
+  status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

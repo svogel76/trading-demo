@@ -1,0 +1,16 @@
+meta {
+  name: Get Trade By Id
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{host}}/api/trades/1
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
